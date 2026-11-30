@@ -19,6 +19,9 @@ PATTERNS = {
     "生年月日": r"生年月日|\d{4}年\d{1,2}月\d{1,2}日生",
 }
 
+# 公開してよい連絡先として明示した行（contact_email: ...）はメールアドレスの検査から外す
+ALLOWED_KEYS = ("contact_email:",)
+
 ng_words = [w.strip() for w in os.environ.get("NG_WORDS", "").split(",") if w.strip()]
 
 found = []
@@ -26,7 +29,10 @@ for path in (ROOT / "data").rglob("*"):
     if not path.is_file():
         continue
     for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        allowed = line.strip().startswith(ALLOWED_KEYS)
         for label, pat in PATTERNS.items():
+            if allowed and label == "メールアドレス":
+                continue
             if re.search(pat, line):
                 found.append(f"{path.relative_to(ROOT)}:{n}: {label}らしき記述")
         for w in ng_words:

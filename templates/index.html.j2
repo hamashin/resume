@@ -15,7 +15,7 @@
 
 <header class="hero">
   <h1>{{ d.title }}</h1>
-  <p class="meta">{{ d.role }} ・ {{ d.updated | ym }}更新</p>
+  <p class="meta">{{ d.role }} ・ {{ d.updated | ym }}更新{% if d.contact_email %} ・ <a href="#contact">連絡先</a>{% endif %}</p>
   <ul class="stats">
     <li><span class="num">{{ stats.years }}年</span><span class="label">IT業界経験</span></li>
     <li><span class="num">{{ stats.projects }}件</span><span class="label">担当プロジェクト</span></li>
@@ -85,6 +85,14 @@
     {% endfor %}
   </ol>
 </section>
+
+{% if d.contact_email %}
+<section id="contact">
+  <h2>連絡先</h2>
+  <p>ご興味をお持ちいただけましたら、お気軽にメールでご連絡ください。</p>
+  <p class="contact-mail"><a href="mailto:{{ d.contact_email }}">{{ d.contact_email }}</a></p>
+</section>
+{% endif %}
 
 <footer class="foot">
   <p>以上</p>

@@ -88,6 +88,9 @@ h4 { margin: 0; font-size: 16px; color: var(--ink-strong); line-height: 1.6; }
 .pinfo dt { width: 64px; color: var(--muted); }
 .pinfo dd { margin: 0; flex: 1 1 300px; word-break: break-word; }
 
+.contact-mail { margin-top: 8px; font-size: 16px; }
+.contact-mail a, .meta a { color: var(--ink-strong); text-underline-offset: 3px; }
+
 .foot { text-align: right; display: flex; flex-direction: column; gap: 4px; }
 .foot .small { font-size: 12px; color: var(--muted); }
 
