@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 「現在」までの期間（○ヶ月）はビルド時に計算するため、毎月1日 9:00 JST (0:00 UTC) に作り直す
+  schedule:
+    - cron: "0 0 1 * *"
 
 permissions:
   contents: read
